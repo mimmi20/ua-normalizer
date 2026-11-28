@@ -955,6 +955,14 @@ final class NormalizerChainTest extends TestCase
                 '12345 MRA 5.7 (build 03790);',
                 '12345 MRA 5.7 (build 03790);',
             ],
+            [
+                'Mozilla/5.0 (Linux; U; Android 16; en; Z2581 Build/MyOS16.0.1_Z2581_GEN_KE_V) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/110.0.0.0 Mobile Safari/537.36,gzip(gfe);GoogleHypersonic',
+                'Mozilla/5.0 (Linux; Android 16; Z2581 Build/MyOS16.0.1_Z2581_GEN_KE_V) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/110.0.0.0 Mobile Safari/537.36;GoogleHypersonic',
+            ],
+            [
+                'Mozilla/5.0 (Linux; Android 14; Z2450 Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/150.0.7871.181 Mobile Safari/537.36 /App/JOKERBET/1.0.12/102/Google/ZTE/EEA_P963F65/P963F65:14/UP1A.231005.007/20260511.101419:user/release-keys/14/MyOS14.0.20_Z2450_EEA/UP1A.231005.007/ZTE/Z2450/2015/31dbRWFjEM2DBTVP1t9v0K',
+                'Mozilla/5.0 (Linux; Android 14; Z2450) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/150.0.7871.181 Mobile Safari/537.36 /App/JOKERBET/1.0.12/102/Google/ZTE/EEA_P963F65/P963F65:14/UP1A.231005.007/20260511.101419:user/release-keys/14/MyOS14.0.20_Z2450_EEA/UP1A.231005.007/ZTE/Z2450/2015/31dbRWFjEM2DBTVP1t9v0K',
+            ],
         ];
     }
 }
