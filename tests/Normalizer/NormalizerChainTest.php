@@ -389,7 +389,7 @@ final class NormalizerChainTest extends TestCase
             ],
             [
                 'ozilla/5.0 (Linux; U; Android 4.1.2; en-us; HUAWEI G610-C00 Build HuaweiG610-C00) UC AppleWebKit 534.31 (KHTML, like Gecko) Mobile Safari 534.31',
-                'Mozilla/5.0 (Linux; Android 4.1.2; HUAWEI G610-C00 Build HuaweiG610-C00) UC AppleWebKit 534.31 (KHTML, like Gecko) Mobile Safari 534.31',
+                'Mozilla/5.0 (Linux; Android 4.1.2; HUAWEI G610-C00) UC AppleWebKit 534.31 (KHTML, like Gecko) Mobile Safari 534.31',
             ],
             [
                 'Mozilla/5.0 (Linux; U; Android 4.2.2; es-es; GT-003 Build/JDQ39) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30',
@@ -854,6 +854,10 @@ final class NormalizerChainTest extends TestCase
             [
                 'Mozilla/5.0 (X11; U; DragonFly i386; de; rv:1.9.1) Gecko/20090720 Firefox/3.5.1',
                 'Mozilla/5.0 (DragonFly i386; rv:1.9.1) Gecko/20090720 Firefox/3.5.1',
+            ],
+            [
+                'ChatGPT/1.2026.307 (Android 17; SM-S918B; build 2630717)',
+                'ChatGPT/1.2026.307 (Android 17; SM-S918B)',
             ],
         ];
     }
