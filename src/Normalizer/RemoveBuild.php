@@ -27,13 +27,31 @@ final class RemoveBuild implements NormalizerInterface
     public function normalize(string $userAgent): string | null
     {
         $userAgent = preg_replace(
-            '/;? +(?:build|bulid)[\/ ](?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)]+(; cronet| \[fban|; cyanogenmod| yunos|; windows| stagefright)/i',
+            '/;? +(?<!aol)(?:build|bulid)\/(?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)(\/]+(; cronet| \[fban|; cyanogenmod| yunos|; windows| stagefright)/i',
             '$1',
             $userAgent,
         );
 
+        $userAgent = preg_replace(
+            '/;? +(?<!aol)(?:build|bulid)\/(?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)(\/]+/i',
+            '',
+            (string) $userAgent,
+        );
+
+        $userAgent = preg_replace(
+            '/([0-9]+) *((?:beta )?(?<!aol)(?:build|bulid)) (?![0-9]{1,2}[a-z][0-9]{1,3})([0-9.]+)/i',
+            '$1-p$3',
+            (string) $userAgent,
+        );
+
+        $userAgent = preg_replace(
+            '/((?<!aol)(?:build|bulid)) [^)(]*(safari\/|mocordroid)/i',
+            '$2',
+            (string) $userAgent,
+        );
+
         return preg_replace(
-            '/;? +(?:build|bulid)[\/ ](?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)]+/i',
+            '/;? +(?<!aol)(?:build|bulid) (?![0-9]{1,2}[a-z][0-9]{1,3})([^)(\/]+)/i',
             '',
             (string) $userAgent,
         );

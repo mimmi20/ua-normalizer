@@ -123,6 +123,102 @@ final class RemoveBuildTest extends TestCase
                 'ChatGPT/1.2026.307 (Android 17; SM-S918B; build 2630717)',
                 'ChatGPT/1.2026.307 (Android 17; SM-S918B)',
             ],
+            [
+                'ReadKit/2.4.0 (Mac OS X Version 10.9.2 (Build 13C64))',
+                'ReadKit/2.4.0 (Mac OS X Version 10.9.2 (Build 13C64))',
+            ],
+            [
+                'Mozilla/5.0 (compatible; MSIE 9.0; AOL 9.6; AOLBuild 4340.66; Windows NT 6.0; Trident/5.0; BOIE9;ENUS)',
+                'Mozilla/5.0 (compatible; MSIE 9.0; AOL 9.6; AOLBuild 4340.66; Windows NT 6.0; Trident/5.0; BOIE9;ENUS)',
+            ],
+            [
+                'Mozilla/5.0 (iPhone; CPU iPhone OS 12_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) WorxWeb/18.11.5(build 18.11.5.4) Mobile/16B92 Safari/605.1<tabid-F3D1C4D0-C475-4EFA-AFC9-9E4FA70B94AD>',
+                'Mozilla/5.0 (iPhone; CPU iPhone OS 12_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) WorxWeb/18.11.5(build 18.11.5.4) Mobile/16B92 Safari/605.1<tabid-F3D1C4D0-C475-4EFA-AFC9-9E4FA70B94AD>',
+            ],
+            [
+                'Reddit/Version 2.6.0/Build 200033/iOS Version 10.0.2 (Build 14A456)',
+                'Reddit/Version 2.6.0/Build 200033/iOS Version 10.0.2 (Build 14A456)',
+            ],
+            [
+                'Fancy Cloud Music 1.4 build 2 (iPhone; iPhone OS 9.2.1; en_US)',
+                'Fancy Cloud Music 1.4-p2 (iPhone; iPhone OS 9.2.1; en_US)',
+            ],
+            [
+                'Podimo/1.11.3 build 121/iOS 13.3',
+                'Podimo/1.11.3-p121/iOS 13.3',
+            ],
+            [
+                'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1; WOW64; Trident/4.0; GTB7.1; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5.30729; .NET CLR 3.0.30729; Media Center PC 6.0; CPDTDF; BRI/1; .NET4.0C; SiteKiosk 7.8 Build 328)',
+                'Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1; WOW64; Trident/4.0; GTB7.1; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5.30729; .NET CLR 3.0.30729; Media Center PC 6.0; CPDTDF; BRI/1; .NET4.0C; SiteKiosk 7.8-p328)',
+            ],
+            [
+                'Mozilla 5.0 (Linux; U; Android 2.3.5; zh-cn; Lenovo A288t Build MocorDroid2.3.5) UC AppleWebKit 534.31 (KHTML, like Gecko) Mobile Safari 534.31',
+                'Mozilla 5.0 (Linux; U; Android 2.3.5; zh-cn; Lenovo A288t MocorDroid2.3.5) UC AppleWebKit 534.31 (KHTML, like Gecko) Mobile Safari 534.31',
+            ],
+            [
+                'Mozilla/5.0 (PS4; Leanback Shell) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.70 LeanbackShell/2.3D Gold build cf8a43c-2016329 Safari/537.22 Sony Playstation4/ (PS4,, en, US)',
+                'Mozilla/5.0 (PS4; Leanback Shell) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.70 LeanbackShell/2.3D Gold Safari/537.22 Sony Playstation4/ (PS4,, en, US)',
+            ],
+            [
+                'ChatGPT/1.2024.345 (Windows_NT 10.0.19045; x86_64; build ) Electron/33.0.2 Chrome/130.0.6723.59',
+                'ChatGPT/1.2024.345 (Windows_NT 10.0.19045; x86_64; build ) Electron/33.0.2 Chrome/130.0.6723.59',
+            ],
+            [
+                'Lynx/1.025 (CP/Build 16-bit)',
+                'Lynx/1.025 (CP/Build 16-bit)',
+            ],
+            [
+                'Mozilla/3.0 (WorldGate Gazelle 3.5.1 build 11; FreeBSD2.2.8-STABLE)',
+                'Mozilla/3.0 (WorldGate Gazelle 3.5.1-p11; FreeBSD2.2.8-STABLE)',
+            ],
+            [
+                'OSSProxy 1.3.337.341 (Build 337.341 Win32 en-us)(Aug 18 2014 15:38:14)',
+                'OSSProxy 1.3.337.341 (Build 337.341 Win32 en-us)(Aug 18 2014 15:38:14)',
+            ],
+            [
+                'Mozilla/4.0 (compatible; Debris Visual Art/build 42 Win32)',
+                'Mozilla/4.0 (compatible; Debris Visual Art/build 42 Win32)',
+            ],
+            [
+                'Mozilla/4.75 [en]C-CCK-MCD LBNL V4.75 Build 1  (WinNT; U)',
+                'Mozilla/4.75 [en]C-CCK-MCD LBNL V4.75-p1  (WinNT; U)',
+            ],
+            [
+                'Mozilla/4.72 [en]C-CCK-MCD US Airways Intranet - Build Date - [04-15-2000]-E  (Win95; U)',
+                'Mozilla/4.72 [en]C-CCK-MCD US Airways Intranet -(Win95; U)',
+            ],
+            [
+                'Podimo/1.20.1 build 148/Android 29',
+                'Podimo/1.20.1-p148/Android 29',
+            ],
+            [
+                'Mozilla/5.0 (Linux; GoogleTV 4.0.4; <Build Tag>) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.77 Safari/534.24',
+                'Mozilla/5.0 (Linux; GoogleTV 4.0.4; <Build Tag>) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.77 Safari/534.24',
+            ],
+            [
+                'Beamer 2.1 (build Nov 25 2002 18:41:50)',
+                'Beamer 2.1 (build Nov 25 2002 18:41:50)',
+            ],
+            [
+                'Ad Muncher v4.73 Beta Build 31306/2649',
+                'Ad Muncher v4.73-p31306/2649',
+            ],
+            [
+                'Ad Muncher v4.53 Build 9408 *BETA*',
+                'Ad Muncher v4.53-p9408 *BETA*',
+            ],
+            [
+                'DynDNS Updater - Version 3.1.0 (Build 15)',
+                'DynDNS Updater - Version 3.1.0 (Build 15)',
+            ],
+            [
+                'Rubicon Core 1.5.0dev [Build 46; Thu, 23 Dec 2010 19:46:23 GMT]',
+                'Rubicon Core 1.5.0dev [Build 46; Thu, 23 Dec 2010 19:46:23 GMT]',
+            ],
+            [
+                '12345 MRA 5.7 (build 03790);',
+                '12345 MRA 5.7 (build 03790);',
+            ],
         ];
     }
 }
