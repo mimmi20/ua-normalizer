@@ -43,6 +43,7 @@ final class RemoveLocale implements NormalizerInterface
             '/ +\-[,;]/i',
             '/ %lang2%[,;]/i',
             '/ en_GB[,;]/i',
+            '/,?,? en, US/i',
         ];
 
         foreach ($removals as $removal) {
