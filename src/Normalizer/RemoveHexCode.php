@@ -26,6 +26,7 @@ final class RemoveHexCode implements NormalizerInterface
     #[Override]
     public function normalize(string $userAgent): string | null
     {
-        return preg_replace('/([\\\]+)(x)([0-9a-f]{2})/i', '', $userAgent);
+        // the lookbehind prevents starting a match inside a run of backslashes (CWE-1333)
+        return preg_replace('/(?<![\\\])([\\\]++)(x)([0-9a-f]{2})/i', '', $userAgent);
     }
 }

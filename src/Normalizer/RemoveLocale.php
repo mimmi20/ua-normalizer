@@ -18,6 +18,7 @@ use Override;
 use function preg_match;
 use function preg_replace;
 use function sprintf;
+use function str_contains;
 use function str_replace;
 
 /**
@@ -31,26 +32,35 @@ final class RemoveLocale implements NormalizerInterface
     #[Override]
     public function normalize(string $userAgent): string | null
     {
-        if (preg_match('/(ca|fr)-crawler/', $userAgent)) {
+        if (str_contains($userAgent, 'ca-crawler') || str_contains($userAgent, 'fr-crawler')) {
             return $userAgent;
         }
 
-        $userAgent = str_replace(';;', ';', $userAgent);
+        $userAgent = preg_replace(
+            [
+                // "(?<! ) ++" never starts a match inside a run of spaces (CWE-1333)
+                '/(?<! ) ++zh_CN_#Hans[,;]/i',
+                '/(?<! ) ++xx[,;]/i',
+                '/(?<! ) ++\-[,;]/i',
+                '/ %lang2%[,;]/i',
+                '/ en_GB[,;]/i',
+                '/,?,? en, US/i',
+            ],
+            '',
+            str_replace(';;', ';', $userAgent),
+        );
 
-        $removals = [
-            '/ +zh_CN_#Hans[,;]/i',
-            '/ +xx[,;]/i',
-            '/ +\-[,;]/i',
-            '/ %lang2%[,;]/i',
-            '/ en_GB[,;]/i',
-            '/,?,? en, US/i',
-        ];
-
-        foreach ($removals as $removal) {
-            $userAgent = (string) preg_replace($removal, '', $userAgent);
+        if ($userAgent === null || $userAgent === '') {
+            return $userAgent;
         }
 
-        if ($userAgent === '' || !preg_match(self::REGEX, $userAgent, $matches)) {
+        $hasLocale = preg_match(self::REGEX, $userAgent, $matches);
+
+        if ($hasLocale === false) {
+            return null;
+        }
+
+        if ($hasLocale === 0) {
             return $userAgent;
         }
 

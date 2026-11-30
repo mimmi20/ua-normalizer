@@ -22,38 +22,36 @@ use function preg_replace;
  */
 final class RemoveBuild implements NormalizerInterface
 {
+    /**
+     * Patterns and their replacements, applied in order.
+     *
+     * The patterns are written to avoid inefficient backtracking (CWE-1333):
+     * - "(?:;|(?<![ ;])) ++" and "(?<![0-9])[0-9]++" never start a match inside a run of
+     *   spaces or digits, as such a match would fail exactly like the one starting at the
+     *   beginning of the run
+     * - "(*SKIP)(*FAIL)" continues behind a segment without the searched token, instead of
+     *   scanning that segment again for every following "build" token
+     */
+    private const array REPLACEMENTS = [
+        '/(?:;|(?<![ ;])) ++(?<!aol)(?:build|bulid)\/(?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)(\/]+(; cronet| \[fban|; cyanogenmod| yunos|; windows| stagefright)/i' => '$1',
+        '/(?:;|(?<![ ;])) ++(?<!aol)(?:build|bulid)\/(?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)(\/]+/i' => '',
+        '/(?<![0-9])([0-9]++) *((?:beta )?(?<!aol)(?:build|bulid)) (?![0-9]{1,2}[a-z][0-9]{1,3})([0-9.]+)/i' => '$1-p$3',
+        '/((?<!aol)(?:build|bulid)) [^)(]*(safari\/|mocordroid)|(?<!aol)(?:build|bulid) [^)(]*+(*SKIP)(*FAIL)/i' => '$2',
+        '/(?:;|(?<![ ;])) ++(?<!aol)(?:build|bulid) (?![0-9]{1,2}[a-z][0-9]{1,3})([^)(\/]+)/i' => '',
+    ];
+
     /** @throws void */
     #[Override]
     public function normalize(string $userAgent): string | null
     {
-        $userAgent = preg_replace(
-            '/;? +(?<!aol)(?:build|bulid)\/(?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)(\/]+(; cronet| \[fban|; cyanogenmod| yunos|; windows| stagefright)/i',
-            '$1',
-            $userAgent,
-        );
+        foreach (self::REPLACEMENTS as $pattern => $replacement) {
+            $userAgent = preg_replace($pattern, $replacement, $userAgent);
 
-        $userAgent = preg_replace(
-            '/;? +(?<!aol)(?:build|bulid)\/(?!mocordroid|yunos|nook|aliyunos|manufacturer|r\d+|myos)[^)(\/]+/i',
-            '',
-            (string) $userAgent,
-        );
+            if ($userAgent === null) {
+                return null;
+            }
+        }
 
-        $userAgent = preg_replace(
-            '/([0-9]+) *((?:beta )?(?<!aol)(?:build|bulid)) (?![0-9]{1,2}[a-z][0-9]{1,3})([0-9.]+)/i',
-            '$1-p$3',
-            (string) $userAgent,
-        );
-
-        $userAgent = preg_replace(
-            '/((?<!aol)(?:build|bulid)) [^)(]*(safari\/|mocordroid)/i',
-            '$2',
-            (string) $userAgent,
-        );
-
-        return preg_replace(
-            '/;? +(?<!aol)(?:build|bulid) (?![0-9]{1,2}[a-z][0-9]{1,3})([^)(\/]+)/i',
-            '',
-            (string) $userAgent,
-        );
+        return $userAgent;
     }
 }

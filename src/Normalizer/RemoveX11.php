@@ -33,7 +33,11 @@ final class RemoveX11 implements NormalizerInterface
             $userAgent,
         );
 
-        $userAgent = str_ireplace(['(x11)', '(x11;)'], '', (string) $userAgent);
+        if ($userAgent === null) {
+            return null;
+        }
+
+        $userAgent = str_ireplace(['(x11)', '(x11;)'], '', $userAgent);
 
         return preg_replace('/\s+/', ' ', $userAgent);
     }
