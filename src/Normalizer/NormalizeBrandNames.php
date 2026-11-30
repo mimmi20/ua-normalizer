@@ -62,10 +62,7 @@ final class NormalizeBrandNames implements NormalizerInterface
             $userAgent,
         );
 
-        if (
-            preg_match(self::MOTO_REGEX, $userAgent)
-            && preg_match(self::MOTO_DASH_REGEX, $userAgent)
-        ) {
+        if (preg_match(self::MOTO_REGEX, $userAgent) && preg_match(self::MOTO_DASH_REGEX, $userAgent)) {
             return $userAgent;
         }
 

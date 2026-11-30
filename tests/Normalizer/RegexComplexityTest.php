@@ -211,15 +211,18 @@ final class RegexComplexityTest extends TestCase
         string $userAgent,
         string $expected,
     ): void {
-        $start    = hrtime(true);
+        $start    = hrtime(as_number: true);
         $found    = $normalizer->normalize($userAgent);
-        $duration = (hrtime(true) - $start) / 1e9;
+        $duration = (hrtime(as_number: true) - $start) / 1e9;
 
         self::assertSame($expected, $found);
         self::assertLessThan(
             self::BUDGET,
             $duration,
-            sprintf('normalizing took %.3f seconds, the regular expression is vulnerable to ReDoS', $duration),
+            sprintf(
+                'normalizing took %.3f seconds, the regular expression is vulnerable to ReDoS',
+                $duration,
+            ),
         );
     }
 }
