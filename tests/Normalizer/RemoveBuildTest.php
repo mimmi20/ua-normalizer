@@ -11,7 +11,7 @@
 
 declare(strict_types = 1);
 
-namespace Normalizer;
+namespace UaNormalizerTest\Normalizer;
 
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
