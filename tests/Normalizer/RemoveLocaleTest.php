@@ -415,6 +415,10 @@ final class RemoveLocaleTest extends TestCase
                 'Mozilla/5.0 (PS4; Leanback Shell) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.70 LeanbackShell/2.3D Gold build cf8a43c-2016329 Safari/537.22 Sony Playstation4/ (PS4,, en, US)',
                 'Mozilla/5.0 (PS4; Leanback Shell) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.70 LeanbackShell/2.3D Gold build cf8a43c-2016329 Safari/537.22 Sony Playstation4/ (PS4)',
             ],
+            [
+                'ca-crawler/fr-crawler',
+                'ca-crawler/fr-crawler',
+            ],
         ];
     }
 }
