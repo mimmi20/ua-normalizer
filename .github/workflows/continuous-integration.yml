@@ -95,9 +95,12 @@ jobs:
             test-name: "pcre-jit-on"
             # mutation testing does not depend on the PCRE JIT, run it (and the Stryker upload) once
             skip-infection: false
+            # the reusable workflow's Coveralls flag name ignores this matrix, upload only once
+            upload-coveralls: true
           - pcre-jit: 0
             test-name: "pcre-jit-off"
             skip-infection: true
+            upload-coveralls: false
 
     uses: "mimmi20/ci/.github/workflows/test-php.yml@8.5"
     with:
@@ -111,7 +114,7 @@ jobs:
       skip-librabbitmq-install: true
       skip-libgif-install: true
       upload-codecov: true
-      upload-coveralls: true
+      upload-coveralls: ${{ matrix.upload-coveralls }}
       upload-flag: "${{ matrix.test-name }}"
       use-phpstan: true
       skip-infection: ${{ matrix.skip-infection }}
