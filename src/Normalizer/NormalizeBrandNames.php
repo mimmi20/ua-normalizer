@@ -24,6 +24,28 @@ use function str_ireplace;
  */
 final class NormalizeBrandNames implements NormalizerInterface
 {
+    /**
+     * Matches "moto e..." up to the next closing bracket, $1 contains the part to keep.
+     *
+     * Same result as '/(moto(?:rola)? [egz][^-]+)[^)\/]*\)/i', but without its cubic
+     * backtracking (CWE-1333):
+     * - first branch: the whole run of non-dash chars, followed by chars up to a ")"
+     * - second branch: the run up to its last ")"
+     * - third branch: no match here, continue behind the run, since a match starting
+     *   later inside the same run would fail as well
+     */
+    private const string MOTO_REGEX = '/(?|(moto(?:rola)? [egz][^-]++)[^)\/]*+\)|(moto(?:rola)? [egz][^-]+)\)|moto(?:rola)? [egz][^-]++(*SKIP)(*FAIL))/i';
+
+    /**
+     * Detects "moto e... -...)".
+     *
+     * Same result as '/(moto(?:rola)? [egz].+ -)[^)\/]*\)/i', but in linear time (CWE-1333):
+     * only the first "moto e" in a line is checked (a later one cannot match if the first
+     * does not), and only the first " -" between two brackets/slashes is checked (all of
+     * them are followed by the same bracket/slash).
+     */
+    private const string MOTO_DASH_REGEX = '/^(?>.*?moto(?:rola)? [egz]).(?:[^\n)\/]*+[)\/])*?(?>[^\n)\/]*? -)[^)\/]*+\)/im';
+
     /** @throws void */
     #[Override]
     public function normalize(string $userAgent): string | null
@@ -40,13 +62,10 @@ final class NormalizeBrandNames implements NormalizerInterface
             $userAgent,
         );
 
-        if (
-            preg_match('/(moto(?:rola)? [egz][^-]+)[^)\/]*\)/i', $userAgent)
-            && preg_match('/(moto(?:rola)? [egz].+ -)[^)\/]*\)/i', $userAgent)
-        ) {
+        if (preg_match(self::MOTO_REGEX, $userAgent) && preg_match(self::MOTO_DASH_REGEX, $userAgent)) {
             return $userAgent;
         }
 
-        return preg_replace('/(moto(?:rola)? [egz][^-]+)[^)\/]*\)/i', '$1)', $userAgent);
+        return preg_replace(self::MOTO_REGEX, '$1)', $userAgent);
     }
 }

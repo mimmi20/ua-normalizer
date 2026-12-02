@@ -26,6 +26,7 @@ final class RemoveBabelFish implements NormalizerInterface
     #[Override]
     public function normalize(string $userAgent): string | null
     {
-        return preg_replace('/\s*\(via babelfish.yahoo.com\)\s*/', '', $userAgent);
+        // leading whitespace is only consumed from the start of a whitespace run (CWE-1333)
+        return preg_replace('/(?:(?<!\s)\s++)?\(via babelfish.yahoo.com\)\s*/', '', $userAgent);
     }
 }

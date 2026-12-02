@@ -140,6 +140,18 @@ final class RemoveLocaleTest extends TestCase
                 'Mozilla/5.0 (compatible; ca-crawler/1.0)',
             ],
             [
+                'Mozilla/5.0 (compatible; fr-crawler/1.1; fr-FR)',
+                'Mozilla/5.0 (compatible; fr-crawler/1.1; fr-FR)',
+            ],
+            [
+                'Mozilla/5.0 (compatible; ca-crawler/1.0; en-US)',
+                'Mozilla/5.0 (compatible; ca-crawler/1.0; en-US)',
+            ],
+            [
+                'Mozilla/5.0 (compatible; xx-crawler/1.0; en-US)',
+                'Mozilla/5.0 (compatible; xx-crawler/1.0)',
+            ],
+            [
                 'Mozilla/5.0 (Linux; U; Android 4.1.1; es-es; bq Curie Build/1.1.0 20130322-14:50) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30',
                 'Mozilla/5.0 (Linux; U; Android 4.1.1; bq Curie Build/1.1.0 20130322-14:50) AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Safari/534.30',
             ],
@@ -414,6 +426,10 @@ final class RemoveLocaleTest extends TestCase
             [
                 'Mozilla/5.0 (PS4; Leanback Shell) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.70 LeanbackShell/2.3D Gold build cf8a43c-2016329 Safari/537.22 Sony Playstation4/ (PS4,, en, US)',
                 'Mozilla/5.0 (PS4; Leanback Shell) AppleWebKit/537.22 (KHTML, like Gecko) Chrome/25.0.1364.70 LeanbackShell/2.3D Gold build cf8a43c-2016329 Safari/537.22 Sony Playstation4/ (PS4)',
+            ],
+            [
+                'ca-crawler/fr-crawler',
+                'ca-crawler/fr-crawler',
             ],
         ];
     }

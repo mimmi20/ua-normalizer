@@ -64,6 +64,14 @@ final class NormalizeIISLoggingTest extends TestCase
                 'Firefox',
             ],
             [
+                'Mozilla/5.0+Firefox',
+                'Mozilla/5.0+Firefox',
+            ],
+            [
+                'Mozilla/5.0+Firefox+1',
+                'Mozilla/5.0 Firefox 1',
+            ],
+            [
                 'Mozilla/4.0+(compatible;+Robot/1.0;zurukko640320919;)',
                 'Mozilla/4.0 (compatible; Robot/1.0;zurukko640320919;)',
             ],
