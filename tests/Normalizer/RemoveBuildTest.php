@@ -189,7 +189,7 @@ final class RemoveBuildTest extends TestCase
             ],
             [
                 'Podimo/1.20.1 build 148/Android 29',
-                'Podimo/1.20.1-p148/Android 29',
+                'Podimo/1.20.1-p148/Android API 29',
             ],
             [
                 'Mozilla/5.0 (Linux; GoogleTV 4.0.4; <Build Tag>) AppleWebKit/534.24 (KHTML, like Gecko) Chrome/11.0.696.77 Safari/534.24',
@@ -226,6 +226,10 @@ final class RemoveBuildTest extends TestCase
             [
                 'Mozilla/5.0 (Linux; Android 14; Z2450 Build/UP1A.231005.007; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/150.0.7871.181 Mobile Safari/537.36 /App/JOKERBET/1.0.12/102/Google/ZTE/EEA_P963F65/P963F65:14/UP1A.231005.007/20260511.101419:user/release-keys/14/MyOS14.0.20_Z2450_EEA/UP1A.231005.007/ZTE/Z2450/2015/31dbRWFjEM2DBTVP1t9v0K',
                 'Mozilla/5.0 (Linux; Android 14; Z2450) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/150.0.7871.181 Mobile Safari/537.36 /App/JOKERBET/1.0.12/102/Google/ZTE/EEA_P963F65/P963F65:14/UP1A.231005.007/20260511.101419:user/release-keys/14/MyOS14.0.20_Z2450_EEA/UP1A.231005.007/ZTE/Z2450/2015/31dbRWFjEM2DBTVP1t9v0K',
+            ],
+            [
+                'Podimo/1.11.3 build 91/Android 28',
+                'Podimo/1.11.3-p91/Android API 28',
             ],
         ];
     }
