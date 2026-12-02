@@ -44,6 +44,8 @@ final class RemoveBuild implements NormalizerInterface
     #[Override]
     public function normalize(string $userAgent): string | null
     {
+        $userAgent = preg_replace('/(build \d+\/)android (\d+)/i', '$1Android API $2', $userAgent);
+
         foreach (self::REPLACEMENTS as $pattern => $replacement) {
             $userAgent = preg_replace($pattern, $replacement, $userAgent);
 
